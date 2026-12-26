@@ -120,3 +120,27 @@ who_eptb_i <- data.frame(CDactive_PTBcut  = spec_i(cut_ptb_i),
                          CDactive_EPTBcut = spec_i(cut_eptb_i))
 print(round(who_eptb_i, 1))
 write.csv(round(who_eptb_i, 1), "results/WHO_specificity_EPTB_cutoff_GSE94648.csv")
+
+# 8. Figure: severe CD specificity with pulmonary vs extrapulmonary TB cut-off
+fig <- data.frame(sig  = rownames(who_eptb),
+                  ptb  = who_eptb$Severe_PTBcut,
+                  eptb = who_eptb$Severe_EPTBcut,
+                  lo   = ci_eptb[, 1],
+                  hi   = ci_eptb[, 2])
+fig <- fig[order(fig$eptb), ]
+y   <- seq_len(nrow(fig))
+png("results/fig_eptb_cutoff_severe.png", width = 2400, height = 1600, res = 250)
+par(mar = c(5, 10, 4, 2))
+plot(fig$ptb, y, xlim = c(0, 100), ylim = c(0.5, nrow(fig) + 0.7),
+     pch = 19, col = "grey60", yaxt = "n",
+     xlab = "Specificity against severe Crohn's disease (%)", ylab = "",
+     main = "Tuned to extrapulmonary TB, no signature reaches 80% specificity")
+axis(2, at = y, labels = fig$sig, las = 1, cex.axis = 0.8)
+segments(fig$lo, y, fig$hi, y, col = "steelblue", lwd = 2)
+points(fig$eptb, y, pch = 19, col = "steelblue", cex = 1.3)
+abline(v = 80, lty = 3, col = "darkred")
+text(80, nrow(fig) + 0.5, "WHO minimal 80%", col = "darkred", cex = 0.75, pos = 4)
+legend("bottomright",
+       legend = c("Pulmonary TB cut-off", "Extrapulmonary TB cut-off (95% CI)"),
+       col = c("grey60", "steelblue"), pch = 19, cex = 0.75, bty = "n")
+dev.off()
