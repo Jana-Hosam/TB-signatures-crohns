@@ -72,7 +72,7 @@ R 4.6.2 and Bioconductor 3.24: GEOquery, SummarizedExperiment, TBSignatureProfil
 
 ## AI-assistance disclosure
 
-Claude (Anthropic) was used to discuss the project design, explain and debug R code line by line, and draft documentation. All code was typed and run by the author, and gene directions and reported values were checked against the original publications.
+Claude (Anthropic) was used to discuss the project design, refine, and debug R code, and draft documentation. All code was typed and run by the author, and gene directions and reported values were checked against the original publications.
 
 ## License
 
