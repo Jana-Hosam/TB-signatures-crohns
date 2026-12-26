@@ -36,17 +36,27 @@ Series matrix files are under "Series Matrix File(s)" on each GEO page; count fi
 
 ## How to run
 
-Requirements: R 4.6.2 and a Linux or WSL shell.
+Requirements: R 4.6.2 and a Linux or WSL shell. Raw GEO files must be placed in `data/` first (see Data above).
 
 ```bash
 # 1. Install the exact package versions recorded in renv.lock
 Rscript -e 'renv::restore()'
 
-# 2. Run the whole pipeline and the tests
+# 2. Run the tests and the whole pipeline
 bash run.sh
 ```
 
 Outputs are written to `results/`.
+
+On Ubuntu, some R packages need system libraries first:
+
+```bash
+sudo apt install r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev \
+  libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype-dev \
+  libpng-dev libtiff-dev libjpeg-dev libmagick++-7.q16-5 cmake
+```
+
+**Tested on** Ubuntu 26.04 (WSL2) with R 4.6.2, starting from the raw GEO files only, and on Windows 11 (Git Bash). All result tables were identical on both systems. Full run log: `results/run_log_ubuntu.txt`.
 
 ## Scripts
 
