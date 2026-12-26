@@ -1,20 +1,23 @@
 # =============================================================
-# Step 02: Load and clean the TB dataset (GSE42834)
+# 02_load_TB_data.R
+# Purpose: load and clean the TB reference dataset (GSE42834)
+# Input:   data/GSE42834_series_matrix.txt.gz, data/focus_sigs.rds
+# Output:  data/tb_clean.rds, data/alias_map_tb.rds, data/focus_sigs_tb.rds
 # =============================================================
+
 library(GEOquery)
 library(SummarizedExperiment)
 source("functions.R")
 dir.create("data", showWarnings = FALSE)
 
-# ---- 1. Load data (downloaded manually from GEO) ----
+# 1. Load data (series matrix downloaded manually from GEO)
 tb <- getGEO(filename = "data/GSE42834_series_matrix.txt.gz", destdir = "data")
-dim(tb)
 tb_symbols <- rowData(tb)$Symbol
 
-# ---- 2. Match signature genes to array gene names ----
+# 2. Match signature genes to the gene names on the array
 focus_sigs <- readRDS("data/focus_sigs.rds")
 
-# Legacy symbols on the array (checked one by one; see notes)
+# Legacy symbols used on the array (checked one by one)
 alias_map <- c(
   SRSF5     = "SFRS5",
   FAM198B   = "C4orf18",
@@ -26,16 +29,16 @@ alias_map <- c(
   LRRC37A4P = "LRRC37A4",
   SEPT1     = "Septin 1"
 )
-
 saveRDS(alias_map, "data/alias_map_tb.rds")
-# LINC00402 not on the array (searched symbol, previous symbol,
-# LOC ID, Entrez ID, RefSeq ID -> no probes)
 
+# LINC00402 has no probe on this array (searched by symbol, previous
+# symbol, LOC ID, Entrez ID and RefSeq ID)
 focus_sigs_tb <- lapply(focus_sigs, rename_genes, alias_map = alias_map)
-setdiff(unique(unlist(focus_sigs_tb)), tb_symbols)   # expect "LINC00402" only
+missing_genes <- setdiff(unique(unlist(focus_sigs_tb)), tb_symbols)
+stopifnot(identical(missing_genes, "LINC00402"))
 saveRDS(focus_sigs_tb, "data/focus_sigs_tb.rds")
 
-# ---- 3. Clean sample groups ----
+# 3. Clean sample groups
 group_map <- c(
   "TB"                     = "TB",
   "Control"                = "Healthy",
@@ -47,19 +50,17 @@ group_map <- c(
   "Pneumonia"              = "Pneumonia",
   "Baseline"               = "Pneumonia"     # pneumonia training-set samples
 )
-# Not mapped on purpose -> NA -> removed:
-#   "pneumonia" (lowercase): pre/post antibiotic, same patients
+# Left unmapped on purpose (become NA and are removed):
+#   "pneumonia" (lowercase): pre/post antibiotic samples of the same patients
 #   NA: sarcoidosis follow-up samples (repeated patients)
 colData(tb)$group <- unname(group_map[colData(tb)$disease.state.ch1])
-table(colData(tb)$group, useNA = "ifany")
-
 tb_clean <- tb[, !is.na(colData(tb)$group)]
 
-# ---- 4. Keep whole blood only (remove sorted cell subsets) ----
+# 4. Keep whole blood only (remove sorted cell subsets)
 wb <- tolower(colData(tb_clean)$source_name_ch1) == "whole blood"
 tb_clean <- tb_clean[, wb]
-dim(tb_clean)                         # expect 47323 x 254
-table(colData(tb_clean)$group)
+stopifnot(ncol(tb_clean) == 254)
+print(table(colData(tb_clean)$group))
 
-# ---- 5. Save ----
+# 5. Save
 saveRDS(tb_clean, "data/tb_clean.rds")
