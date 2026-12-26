@@ -1,6 +1,5 @@
 library(GEOquery)
 library(SummarizedExperiment)
-setwd("A:/advancedproject")
 source("functions.R")
 
 # ---- 1. Sample information ----

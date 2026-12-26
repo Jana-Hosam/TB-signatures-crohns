@@ -1,5 +1,4 @@
 library(SummarizedExperiment)
-setwd("A:/advancedproject")
 source("functions.R")
 
 # TB data

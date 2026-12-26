@@ -1,6 +1,5 @@
 library(GEOquery)
 library(SummarizedExperiment)
-setwd("A:/advancedproject")
 source("functions.R")
 counts_raw <- read.delim("data/GSE112057_RawCounts_dataset.txt.gz", check.names = FALSE)
 dim(counts_raw)

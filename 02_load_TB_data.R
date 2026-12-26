@@ -3,7 +3,6 @@
 # =============================================================
 library(GEOquery)
 library(SummarizedExperiment)
-setwd("A:/advancedproject")
 source("functions.R")
 dir.create("data", showWarnings = FALSE)
 

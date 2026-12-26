@@ -1,5 +1,4 @@
 library(SummarizedExperiment)
-setwd("A:/advancedproject")
 source("functions.R")
 
 tb_clean      <- readRDS("data/tb_clean.rds")

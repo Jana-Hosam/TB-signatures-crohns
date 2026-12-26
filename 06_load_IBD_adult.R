@@ -1,6 +1,5 @@
 library(GEOquery)
 library(SummarizedExperiment)
-setwd("A:/advancedproject")
 source("functions.R")
 
 ibd <- getGEO(filename = "data/GSE94648_series_matrix.txt.gz", getGPL = FALSE)
