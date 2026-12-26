@@ -1,0 +1,8 @@
+"","AUC"
+"TB_vs_Healthy",0.196
+"TB_vs_Pneumonia",0.659
+"TB_vs_Sarcoidosis",0.294
+"TB_vs_CD_paediatric",0.444
+"TB_vs_CD_active",0.468
+"TB_vs_CD_mild",0.26
+"TB_vs_CD_severe",0.518
