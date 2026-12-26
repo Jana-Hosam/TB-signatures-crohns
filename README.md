@@ -64,7 +64,7 @@ Outputs are written to `results/`.
 | `08_load_MSCCR.R` | Loads GSE186507 counts, maps Ensembl IDs to symbols | `msccr_clean.rds` |
 | `09_score_MSCCR.R` | Specificity by CD endoscopic severity | `fig_dose_response_specificity.png` |
 | `10_score_RoeOD4.R` | Exploratory test of the Roe_OD_4 signature | `RoeOD4_exploratory.csv` |
-| `11_load_EPTB.R` | Loads GSE83456; extrapulmonary TB cut-off analysis with bootstrap CIs | EPTB tables |
+| `11_load_EPTB.R` | Loads GSE83456; extrapulmonary TB cut-off analysis with bootstrap CIs | EPTB tables, `fig_eptb_cutoff_severe.png` |
 
 ## Main tools
 
