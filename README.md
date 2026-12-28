@@ -75,6 +75,7 @@ sudo apt install r-base-dev libcurl4-openssl-dev libssl-dev libxml2-dev \
 | `09_score_MSCCR.R` | Specificity by CD endoscopic severity | `fig_dose_response_specificity.png` |
 | `10_score_RoeOD4.R` | Exploratory test of the Roe_OD_4 signature | `RoeOD4_exploratory.csv` |
 | `11_load_EPTB.R` | Loads GSE83456; extrapulmonary TB cut-off analysis with bootstrap CIs | EPTB tables, `fig_eptb_cutoff_severe.png` |
+| `12_pca_qc.R` | PCA quality control of MSCCR (top 2,000 variable genes; flags samples >3 SD) | `fig_pca_msccr.png` |
 
 ## Main tools
 
