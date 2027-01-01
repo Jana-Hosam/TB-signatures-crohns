@@ -144,3 +144,4 @@ legend("bottomright",
        legend = c("Pulmonary TB cut-off", "Extrapulmonary TB cut-off (95% CI)"),
        col = c("grey60", "steelblue"), pch = 19, cex = 0.75, bty = "n")
 dev.off()
+
